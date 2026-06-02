@@ -1,0 +1,22 @@
+grade,performance_bucket,loans,pct_within_grade
+A,Current,2341,95.20
+A,Fully Paid,99,4.03
+A,Non-performing / Delinquent,19,0.77
+B,Current,2896,95.36
+B,Fully Paid,108,3.56
+B,Non-performing / Delinquent,33,1.09
+C,Current,2467,92.99
+C,Fully Paid,134,5.05
+C,Non-performing / Delinquent,52,1.96
+D,Current,1323,91.49
+D,Fully Paid,74,5.12
+D,Non-performing / Delinquent,49,3.39
+E,Current,291,86.87
+E,Fully Paid,27,8.06
+E,Non-performing / Delinquent,17,5.07
+F,Current,47,81.03
+F,Non-performing / Delinquent,7,12.07
+F,Fully Paid,4,6.90
+G,Current,10,83.33
+G,Fully Paid,1,8.33
+G,Non-performing / Delinquent,1,8.33

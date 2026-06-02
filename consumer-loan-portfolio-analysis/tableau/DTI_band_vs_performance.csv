@@ -1,0 +1,22 @@
+dti_band,performance_bucket,loans,pct_within_dti
+0 => missing,Current,21,87.50
+0 => missing,Fully Paid,2,8.33
+0 => missing,Non-performing / Delinquent,1,4.17
+1 => <10,Current,1954,92.30
+1 => <10,Fully Paid,111,5.24
+1 => <10,Non-performing / Delinquent,52,2.46
+2 => 10-20,Current,3564,94.01
+2 => 10-20,Fully Paid,180,4.75
+2 => 10-20,Non-performing / Delinquent,47,1.24
+3 => 20-30,Current,2546,93.98
+3 => 20-30,Fully Paid,112,4.13
+3 => 20-30,Non-performing / Delinquent,51,1.88
+4 => 30-40,Current,965,94.52
+4 => 30-40,Fully Paid,34,3.33
+4 => 30-40,Non-performing / Delinquent,22,2.15
+5 => 40-50,Current,166,95.95
+5 => 40-50,Non-performing / Delinquent,4,2.31
+5 => 40-50,Fully Paid,3,1.73
+6 => 50+,Current,159,96.36
+6 => 50+,Fully Paid,5,3.03
+6 => 50+,Non-performing / Delinquent,1,0.61

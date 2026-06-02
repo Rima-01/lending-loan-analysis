@@ -1,0 +1,217 @@
+-- =====================================================
+-- Tableau Visualization Queries
+-- Project: Consumer Loan Portfolio Analysis
+-- Purpose: Portfolio overview, borrower profile,
+--          performance, risk segmentation, pricing,
+--          and exposure analysis.
+-- =====================================================
+
+-- 1. Portfolio KPI Summary
+-- Business question:
+-- What is the overall size, pricing, and scale of the loan book?
+
+--SELECT
+-- COUNT(*) AS total_loans,
+--  ROUND(SUM(loan_amount), 2) AS total_loan_amount,
+--  ROUND(AVG(loan_amount), 2) AS avg_loan_amount,
+--  ROUND(AVG(interest_rate), 2) AS avg_interest_rate
+--FROM analytics.loans_clean;
+
+-- 2. Loan Amount Distribution
+-- Business question:
+-- Where is loan size concentrated across the portfolio?
+
+--SELECT
+--  CASE
+--    WHEN loan_amount < 5000 THEN '1 => <5k'
+--    WHEN loan_amount < 10000 THEN '2 => 5k-10k'
+--    WHEN loan_amount < 15000 THEN '3 => 10k-15k'
+--    WHEN loan_amount < 20000 THEN '4 => 15k-20k'
+--    WHEN loan_amount < 30000 THEN '5 => 20k-30k'
+--    ELSE '6 => 30k+'
+--  END AS loan_amount_band,
+--  COUNT(*) AS loans,
+--  ROUND(100.0 * COUNT(*) / SUM(COUNT(*)) OVER (), 2) AS pct
+--FROM analytics.loans_clean
+--WHERE loan_amount IS NOT NULL
+--GROUP BY 1
+--ORDER BY loan_amount_band;
+
+-- 3. Interest Rate Distribution
+-- Business question:
+-- How is pricing distributed across borrowers?
+
+--SELECT
+--  CASE
+--    WHEN interest_rate < 7 THEN '1 => <7%'
+--    WHEN interest_rate < 10 THEN '2 => 7-10%'
+--    WHEN interest_rate < 13 THEN '3 => 10-13%'
+--    WHEN interest_rate < 16 THEN '4 => 13-16%'
+--    WHEN interest_rate < 20 THEN '5 => 16-20%'
+--    ELSE '6 => 20%+'
+--  END AS interest_rate_band,
+--  COUNT(*) AS loans,
+--  ROUND(100.0 * COUNT(*) / SUM(COUNT(*)) OVER (), 2) AS pct
+--FROM analytics.loans_clean
+--WHERE interest_rate IS NOT NULL
+--GROUP BY 1
+--ORDER BY interest_rate_band;
+
+-- 4. Annual Income Distribution
+-- Business question:
+-- What does the borrower income profile look like?
+
+--SELECT
+--  CASE
+--    WHEN annual_income IS NULL THEN '0 => missing'
+--    WHEN annual_income < 25000 THEN '1 => <25k'
+--    WHEN annual_income < 50000 THEN '2 => 25k-50k'
+--    WHEN annual_income < 75000 THEN '3 => 50k-75k'
+--    WHEN annual_income < 100000 THEN '4 => 75k-100k'
+--    WHEN annual_income < 150000 THEN '5 => 100k-150k'
+--    ELSE '6 => 150k+'
+--  END AS annual_income_band,
+--  COUNT(*) AS loans,
+--  ROUND(100.0 * COUNT(*) / SUM(COUNT(*)) OVER (), 2) AS pct
+--FROM analytics.loans_clean
+--GROUP BY 1
+--ORDER BY annual_income_band;
+
+-- 5. DTI Distribution
+-- Business question:
+-- How leveraged are borrowers in the portfolio?
+
+--SELECT
+--  CASE
+--    WHEN debt_to_income IS NULL THEN '0 => missing'
+--    WHEN debt_to_income < 10 THEN '1 => <10'
+--    WHEN debt_to_income < 20 THEN '2 => 10-20'
+--    WHEN debt_to_income < 30 THEN '3 => 20-30'
+--    WHEN debt_to_income < 40 THEN '4 => 30-40'
+--    WHEN debt_to_income < 50 THEN '5 => 40-50'
+--    ELSE '6 => 50+'
+--  END AS dti_band,
+--  COUNT(*) AS loans,
+--  ROUND(100.0 * COUNT(*) / SUM(COUNT(*)) OVER (), 2) AS pct
+--FROM analytics.loans_clean
+--GROUP BY 1
+--ORDER BY dti_band;
+
+-- 6. Loan Status Breakdown
+-- Business question:
+-- What is the current performance state of the portfolio?
+
+--SELECT
+--  loan_status,
+--  COUNT(*) AS loans,
+--  ROUND(100.0 * COUNT(*) / SUM(COUNT(*)) OVER (), 2) AS pct
+--FROM analytics.loans_clean
+--GROUP BY loan_status
+--ORDER BY loans DESC;
+
+-- 7. Grade vs Performance
+-- Business question:
+-- Do risk grades align with early delinquency signals?
+
+--SELECT
+--  grade,
+--  CASE
+--    WHEN loan_status IN (
+--      'Charged Off',
+--      'Late (31-120 days)',
+--      'Late (16-30 days)',
+--      'In Grace Period'
+--    )
+--      THEN 'Non-performing / Delinquent'
+--    WHEN loan_status = 'Fully Paid'
+--      THEN 'Fully Paid'
+--    WHEN loan_status = 'Current'
+--      THEN 'Current'
+--    ELSE 'Other'
+--  END AS performance_bucket,
+--  COUNT(*) AS loans,
+--  ROUND(
+--    100.0 * COUNT(*) / SUM(COUNT(*)) OVER (PARTITION BY grade),
+--    2
+--  ) AS pct_within_grade
+--FROM analytics.loans_clean
+--GROUP BY grade, performance_bucket
+--ORDER BY grade, loans DESC;
+
+-- 8. DTI Band vs Performance
+-- Business question:
+-- Does borrower leverage relate to early stress?
+
+--WITH dti_bands AS (
+--  SELECT
+--    CASE
+--      WHEN debt_to_income IS NULL THEN '0 => missing'
+--      WHEN debt_to_income < 10 THEN '1 => <10'
+--      WHEN debt_to_income < 20 THEN '2 => 10-20'
+--      WHEN debt_to_income < 30 THEN '3 => 20-30'
+--      WHEN debt_to_income < 40 THEN '4 => 30-40'
+--      WHEN debt_to_income < 50 THEN '5 => 40-50'
+--      ELSE '6 => 50+'
+--    END AS dti_band,
+--    loan_status
+--  FROM analytics.loans_clean
+--)
+--SELECT
+--  dti_band,
+--  CASE
+--    WHEN loan_status IN (
+--      'Charged Off',
+--      'Late (31-120 days)',
+--      'Late (16-30 days)',
+--      'In Grace Period'
+--    )
+--      THEN 'Non-performing / Delinquent'
+--    WHEN loan_status = 'Fully Paid'
+--      THEN 'Fully Paid'
+--    WHEN loan_status = 'Current'
+--      THEN 'Current'
+--    ELSE 'Other'
+--  END AS performance_bucket,
+--  COUNT(*) AS loans,
+--  ROUND(
+--    100.0 * COUNT(*) / SUM(COUNT(*)) OVER (PARTITION BY dti_band),
+--    2
+--  ) AS pct_within_dti
+--FROM dti_bands
+--GROUP BY dti_band, performance_bucket
+--ORDER BY dti_band, loans DESC;
+
+-- 9. Average Interest Rate by Grade
+-- Business question:
+-- Does pricing increase with risk grade?
+
+--SELECT
+--  grade,
+--  COUNT(*) AS loans,
+--  ROUND(AVG(interest_rate), 2) AS avg_interest_rate,
+--  ROUND(
+--    PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY interest_rate)::numeric,
+--    2
+--  ) AS median_interest_rate
+--FROM analytics.loans_clean
+--WHERE interest_rate IS NOT NULL
+--GROUP BY grade
+--ORDER BY grade;
+
+-- 10. Exposure by Grade
+-- Business question:
+-- Where is the lender’s capital concentrated?
+
+--SELECT
+--  grade,
+--  COUNT(*) AS loans,
+--  ROUND(SUM(loan_amount), 2) AS total_exposure,
+--  ROUND(AVG(loan_amount), 2) AS avg_loan_amount,
+--  ROUND(
+--    100.0 * SUM(loan_amount) / SUM(SUM(loan_amount)) OVER (),
+--    2
+--  ) AS pct_total_exposure
+--FROM analytics.loans_clean
+--WHERE loan_amount IS NOT NULL
+--GROUP BY grade
+--ORDER BY grade;

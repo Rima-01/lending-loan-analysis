@@ -1,0 +1,7 @@
+loan_status,loans,pct
+Current,9375,93.75
+Fully Paid,447,4.47
+In Grace Period,67,0.67
+Late (31-120 days),66,0.66
+Late (16-30 days),38,0.38
+Charged Off,7,0.07
