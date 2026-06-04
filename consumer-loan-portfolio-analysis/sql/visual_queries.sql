@@ -11,10 +11,14 @@
 -- What is the overall size, pricing, and scale of the loan book?
 
 --SELECT
--- COUNT(*) AS total_loans,
+--  COUNT(*) AS total_loans,
 --  ROUND(SUM(loan_amount), 2) AS total_loan_amount,
 --  ROUND(AVG(loan_amount), 2) AS avg_loan_amount,
---  ROUND(AVG(interest_rate), 2) AS avg_interest_rate
+--  ROUND(AVG(interest_rate), 2) AS avg_interest_rate,
+--  ROUND(
+--    SUM(loan_amount * interest_rate) / SUM(loan_amount),
+--    2
+--  ) AS weighted_avg_interest_rate
 --FROM analytics.loans_clean;
 
 -- 2. Loan Amount Distribution
